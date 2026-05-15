@@ -1,0 +1,86 @@
+.wrapper {
+  height: 4rem;
+  max-height: 7rem;
+  overflow: hidden;
+}
+
+.scroll {
+  height: 100%;
+  overflow: hidden;
+}
+
+.scroll [data-slot="scroll-area-viewport"] {
+  height: 100% !important;
+}
+
+.editorContent {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-family: var(--font-sans);
+  min-height: 1.5rem;
+  padding: 0.375rem 0.75rem;
+  outline: none;
+  background: transparent;
+}
+
+.editorContent p,
+.editorContent li,
+.editorContent blockquote,
+.editorContent code,
+.editorContent strong,
+.editorContent em,
+.editorContent u {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.editorContent h1,
+.editorContent h2,
+.editorContent h3,
+.editorContent h4,
+.editorContent h5,
+.editorContent h6 {
+  font-size: 0.875rem !important;
+  font-weight: inherit;
+  line-height: 1.25rem !important;
+  margin: 0;
+}
+
+.editorContent p {
+  margin: 0.125rem 0;
+}
+
+.editorContent ul,
+.editorContent ol {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.editorContent li {
+  margin: 0;
+}
+
+.editorContent blockquote {
+  margin: 0.25rem 0;
+  padding-left: 0.75rem;
+  border-left-width: 2px;
+}
+
+.editorContent code {
+  font-size: 0.8125rem;
+}
+
+.editorContent :global(.is-chat-editor-empty)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-muted-foreground);
+  font-size: 0.875rem;
+}
+
+.editorContent :global(.mention) {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+}

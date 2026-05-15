@@ -1,0 +1,13 @@
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  '@swc/core': true
+  '@tensorflow/tfjs-node': true
+  bcrypt: true
+  core-js: true
+  esbuild: true
+  msgpackr-extract: true
+  prisma: true
+  puppeteer: true
+  tesseract.js: true
+  unrs-resolver: true

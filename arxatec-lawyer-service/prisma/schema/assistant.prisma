@@ -1,0 +1,62 @@
+model assistant_conversations {
+  id           String   @id @default(uuid()) @db.Uuid
+  title        String?
+  is_draft     Boolean  @default(false)
+  folder_id    String?  @unique @db.Uuid
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  workspace_id String   @db.Uuid
+
+  workspace workspaces           @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  folder    folders?             @relation(fields: [folder_id], references: [id], onDelete: SetNull)
+  messages  assistant_messages[]
+
+  @@index([workspace_id])
+  @@index([folder_id])
+  @@map("assistant_conversations")
+}
+
+model assistant_messages {
+  id              String     @id @default(uuid()) @db.Uuid
+  conversation_id String     @db.Uuid
+  role            actor_type
+  content         String
+  created_at      DateTime   @default(now())
+
+  conversation        assistant_conversations           @relation(fields: [conversation_id], references: [id], onDelete: Cascade)
+  message_files       assistant_message_files[]
+  message_references  assistant_message_references[]
+
+  @@index([conversation_id])
+  @@map("assistant_messages")
+}
+
+/// Fuentes RAG (documentos legales) asociadas a una respuesta del asistente.
+model assistant_message_references {
+  id               String   @id @default(uuid()) @db.Uuid
+  message_id       String   @db.Uuid
+  sort_order       Int      @default(0)
+  file_key         String?  @db.Text
+  title_reference  String?  @db.Text
+  created_at       DateTime @default(now())
+
+  message assistant_messages @relation(fields: [message_id], references: [id], onDelete: Cascade)
+
+  @@index([message_id])
+  @@map("assistant_message_references")
+}
+
+model assistant_message_files {
+  id         String   @id @default(uuid()) @db.Uuid
+  message_id String   @db.Uuid
+  file_id    String   @db.Uuid
+  added_at   DateTime @default(now())
+
+  message assistant_messages @relation(fields: [message_id], references: [id], onDelete: Cascade)
+  file    files              @relation(fields: [file_id], references: [id], onDelete: Cascade)
+
+  @@unique([message_id, file_id])
+  @@index([message_id])
+  @@index([file_id])
+  @@map("assistant_message_files")
+}

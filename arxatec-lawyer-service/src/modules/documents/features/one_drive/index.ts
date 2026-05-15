@@ -1,0 +1,9 @@
+export { router as oneDriveConnectRouter } from './connect/presentation/connect.routes';
+export { router as oneDriveDisconnectRouter } from './disconnect/presentation/disconnect.routes';
+export { router as oneDriveCallbackRouter } from './callback/presentation/callback.routes';
+export { router as oneDriveGetListRouter } from './get_list/presentation/get_list.routes';
+export { router as oneDriveListFilesRouter } from './list_files/presentation/list_files.routes';
+export { router as oneDriveImportToWorkspaceRouter } from './import_to_workspace/presentation/import.routes';
+export { router as oneDriveGetFileRouter } from './get_file/presentation/get_file.routes';
+export { router as oneDrivePreviewFileRouter } from './preview_file/presentation/preview_file.routes';
+export { router as oneDriveDownloadFileRouter } from './download_file/presentation/download_file.routes';

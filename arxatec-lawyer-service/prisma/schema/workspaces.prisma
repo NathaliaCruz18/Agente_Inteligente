@@ -1,0 +1,129 @@
+model workspaces {
+  id         String   @id @default(uuid()) @db.Uuid
+  public_id  String   @unique
+  avatar     String?
+  name       String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  storage_used  BigInt @default(0)
+  storage_limit BigInt @default(107374182400)
+
+  members                  workspace_member[]
+  invitations              workspace_invitations[]
+  contacts                 contacts[]
+  contact_tags             contact_tags[]
+  cases                    cases[]
+  calendar_events          calendar_events[]
+  finance_expenses         finance_expense[]
+  finance_incomes          finance_income[]
+  folders                  folders[]
+  files                    files[]
+  assistant_conversations  assistant_conversations[]
+  spaces                   spaces[]
+  case_entities            case_entities[]
+  timeline_events          case_timeline[]
+  file_assets              file_assets[]
+  case_summaries           case_summary[]
+  subscription             workspace_subscriptions?
+  google_drive_credentials user_google_drive_credentials[]
+  one_drive_credentials    user_one_drive_credentials[]
+
+  token_usage        workspace_token_usage[]
+  token_usage_detail workspace_token_usage_detail[]
+
+  @@index([public_id])
+  @@map("workspaces")
+}
+
+model workspace_member {
+  id           String         @id @default(uuid()) @db.Uuid
+  workspace_id String         @db.Uuid
+  user_id      String         @db.Uuid
+  role         workspace_role @default(member)
+  created_at   DateTime       @default(now())
+  updated_at   DateTime       @updatedAt
+
+  workspace workspaces   @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  user      user_details @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@unique([workspace_id, user_id])
+  @@index([workspace_id])
+  @@index([user_id])
+  @@map("workspace_member")
+}
+
+model workspace_invitations {
+  id           String            @id @default(uuid()) @db.Uuid
+  workspace_id String            @db.Uuid
+  email        String
+  role         workspace_role    @default(member)
+  status       invitation_status @default(pending)
+  invited_by   String            @db.Uuid
+  expires_at   DateTime
+  created_at   DateTime          @default(now())
+  updated_at   DateTime          @updatedAt
+
+  workspace workspaces   @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  inviter   user_details @relation("workspace_invitations_inviter", fields: [invited_by], references: [user_id], onDelete: Cascade)
+
+  @@unique([workspace_id, email])
+  @@index([workspace_id])
+  @@index([email])
+  @@index([status])
+  @@map("workspace_invitations")
+}
+
+model workspace_token_usage {
+  id           String   @id @default(uuid()) @db.Uuid
+  workspace_id String   @db.Uuid
+  year         Int
+  month        Int
+  tokens_used  Int      @default(0)
+  credits_used Decimal  @default(0) @db.Decimal(18, 6)
+  usd_cost     Decimal  @default(0) @db.Decimal(18, 12)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@unique([workspace_id, year, month])
+  @@index([workspace_id])
+  @@map("workspace_token_usage")
+}
+
+model workspace_token_usage_detail {
+  id            String      @id @default(uuid()) @db.Uuid
+  idempotency_key String? @unique
+
+  workspace_id  String      @db.Uuid
+  user_id       String?     @db.Uuid
+
+  year          Int
+  month         Int
+  
+  action        ai_action
+  provider      ai_provider
+  model         String
+
+  input_tokens  Int         @default(0)
+  output_tokens Int         @default(0)
+  total_tokens  Int         @default(0)
+
+  credits_cost  Decimal     @default(0) @db.Decimal(18, 6)
+  usd_cost      Decimal     @default(0) @db.Decimal(18, 12)
+  
+  reference_id  String?
+  created_at    DateTime    @default(now())
+
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  user      users?     @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([workspace_id, year, month])
+  @@index([workspace_id])
+  @@index([user_id])
+  @@index([action])
+  @@index([provider])
+  @@index([reference_id])
+  @@map("workspace_token_usage_detail")
+}

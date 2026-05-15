@@ -1,0 +1,1 @@
+export { captureWordDocumentContext } from "./wordContext";

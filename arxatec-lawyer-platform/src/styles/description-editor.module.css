@@ -1,0 +1,95 @@
+.editorContent {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: inherit;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.editorContent :where(p, h1, h2, h3, h4, h5, h6, li, td, th, blockquote, div) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.editorContent :where(p, div)[style*="white-space"] {
+  white-space: normal !important;
+}
+
+.editorContent p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.editorContent blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.editorContent code {
+  background-color: var(--muted);
+  padding: 0.125rem 0.25rem;
+  rounded: 0.25rem;
+  font-family: monospace;
+}
+
+.editorContent pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.editorContent img,
+.editorContent video {
+  max-width: 100%;
+  height: auto;
+}

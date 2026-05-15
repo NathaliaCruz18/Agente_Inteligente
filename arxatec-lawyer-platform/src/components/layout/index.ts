@@ -1,0 +1,11 @@
+export { default as Core } from "./core/index.tsx";
+export { default as Sidebar } from "./sidebar/index.tsx";
+export { default as Auth } from "./auth/index.tsx";
+export { default as Onboarding } from "./onboarding/index.tsx";
+export { default as Settings } from "./settings/index.tsx";
+export { default as Case } from "./case/index.tsx";
+export { default as Assistant } from "./assistant/index.tsx";
+export { default as Tasks } from "./tasks/index.tsx";
+export { default as Documents } from "./documents/index.tsx";
+export { default as Contacts } from "./contacts/index.tsx";
+export { default as Cases } from "./cases/index.tsx";

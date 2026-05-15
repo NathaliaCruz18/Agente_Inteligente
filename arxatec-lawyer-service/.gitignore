@@ -1,0 +1,40 @@
+# Node.js
+src/generated/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+
+# Environment variables
+.env
+.cursorrules
+.claude/
+
+# Prisma
+prisma/dev.db
+prisma/dev.db-journal
+prisma/migrations/
+
+# PostgreSQL
+pgdata/
+*.sql
+*.dump
+
+# TypeScript
+*.tsbuildinfo
+*.d.ts
+dist/
+
+# Cache of the editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# WhatsApp Web.js
+.wp-auth/
+.wwebjs_cache/

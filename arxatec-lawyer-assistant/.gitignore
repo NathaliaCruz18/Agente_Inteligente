@@ -1,0 +1,46 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+
+# Linting / type check
+.mypy_cache/
+.ruff_cache/
+.pyright/
+*.pyre
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Data and volumes (no subir a GitHub)
+qdrant_data/
+postgres_data/
+*.db
+*.sqlite3
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+temp/
+.cache/

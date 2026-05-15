@@ -1,0 +1,26 @@
+export const ASSISTANT_MESSAGES = {
+  CONTENT_MAX_LENGTH_ERROR: 'El contenido no puede tener más de 10000 caracteres',
+  MESSAGE_CREATED_SUCCESSFULLY: 'Mensaje creado exitosamente',
+  MESSAGE_LIST_SUCCESSFULLY: 'Lista de mensajes obtenida correctamente',
+  SPEECH_TO_TEXT_SUCCESSFULLY: 'Transcripción de audio generada correctamente',
+  CONVERSATION_CREATED_SUCCESSFULLY: 'Conversación creada exitosamente',
+  CONVERSATION_UPDATED_SUCCESSFULLY: 'Conversación actualizada exitosamente',
+  CONVERSATION_DELETED_SUCCESSFULLY: 'Conversación eliminada exitosamente',
+  CONVERSATION_LIST_SUCCESSFULLY: 'Lista de conversaciones obtenida correctamente',
+  CONVERSATION_GET_SUCCESSFULLY: 'Conversación obtenida correctamente',
+  CONVERSATION_NOT_FOUND: 'Conversación no encontrada',
+  CONVERSATION_DELETE_FAILED: 'No se pudo eliminar la conversación',
+  CONVERSATION_ID_INVALID_TYPE_ERROR: 'El ID de la conversación debe ser una cadena de texto',
+  CONVERSATION_ID_INVALID_FORMAT_ERROR: 'El ID de la conversación debe ser un UUID válido',
+  TITLE_INVALID_TYPE_ERROR: 'El título debe ser una cadena de texto',
+  TITLE_MAX_LENGTH_ERROR: 'El título no puede tener más de 200 caracteres',
+  CONVERSATION_SEARCH_SUCCESSFULLY: 'Búsqueda de conversaciones realizada correctamente',
+  PROMPT_IMPROVE_SUCCESSFULLY: 'Preguntas de mejora generadas correctamente',
+  PROMPT_REFINE_WITH_ANSWERS_SUCCESSFULLY:
+    'Consulta refinada correctamente a partir de las respuestas del cliente',
+  ASSISTANT_FOLDER_ENSURED: 'Carpeta del asistente lista para la conversación',
+  EXISTING_ASSISTANT_FILES_INVALID:
+    'Uno o más archivos no pertenecen a la carpeta de esta conversación o no son válidos',
+  UNKNOWN_ERROR: 'Error desconocido',
+  CREDITS_GET_SUCCESSFULLY: 'Créditos de uso de tokens obtenidos correctamente',
+} as const;

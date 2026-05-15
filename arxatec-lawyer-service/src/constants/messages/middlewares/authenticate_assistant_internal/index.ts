@@ -1,0 +1,6 @@
+export const AUTHENTICATE_ASSISTANT_INTERNAL_MESSAGES = {
+  ASSISTANT_SYNC_TOKEN_NOT_CONFIGURED_ERROR: 'ASSISTANT_SYNC_TOKEN no configurado',
+  ASSISTANT_TOKEN_REQUIRED_ERROR: 'Header x-assistant-token requerido',
+  ASSISTANT_TOKEN_INVALID_ERROR: 'Token inválido',
+  INTERNAL_SERVER_ERROR: 'Error interno del servidor',
+};

@@ -1,0 +1,53 @@
+model finance_expense {
+  id                 String                   @id @default(uuid()) @db.Uuid
+  case_id            String?                  @db.Uuid
+  workspace_id       String                   @db.Uuid
+  amount             Decimal                  @db.Decimal(10, 2)
+  description        String?
+  date               DateTime                 @default(now())
+  category           finance_expense_category @default(misc)
+  status             finance_status           @default(pending)
+  payment_method     payment_method?
+  created_at         DateTime                 @default(now())
+  updated_at         DateTime                 @updatedAt
+  created_by_user_id String                   @db.Uuid
+
+  case           cases?       @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  workspace      workspaces   @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  created_by     user_details @relation("finance_expense_created_by", fields: [created_by_user_id], references: [user_id], onDelete: Cascade)
+  expense_folder folders?     @relation("expense_root_folder")
+
+  is_draft Boolean @default(false)
+
+  @@index([case_id])
+  @@index([workspace_id])
+  @@index([created_by_user_id])
+  @@map("finance_expense")
+}
+
+model finance_income {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  case_id            String?                 @db.Uuid
+  workspace_id       String                  @db.Uuid
+  amount             Decimal                 @db.Decimal(10, 2)
+  description        String?
+  date               DateTime                @default(now())
+  category           finance_income_category @default(legal_fees)
+  status             finance_status          @default(pending)
+  payment_method     payment_method?
+  created_at         DateTime                @default(now())
+  updated_at         DateTime                @updatedAt
+  created_by_user_id String                  @db.Uuid
+
+  case          cases?       @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  workspace     workspaces   @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  created_by    user_details @relation("finance_income_created_by", fields: [created_by_user_id], references: [user_id], onDelete: Cascade)
+  income_folder folders?     @relation("income_root_folder")
+
+  is_draft Boolean @default(false)
+
+  @@index([case_id])
+  @@index([workspace_id])
+  @@index([created_by_user_id])
+  @@map("finance_income")
+}

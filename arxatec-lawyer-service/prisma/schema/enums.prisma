@@ -1,0 +1,269 @@
+enum user_status {
+  active
+  suspended
+  pending
+}
+
+enum timeline_date_precision {
+  day
+  month
+  year
+  unknown
+}
+
+enum work_day {
+  monday
+  tuesday
+  wednesday
+  thursday
+  friday
+  saturday
+  sunday
+}
+
+enum notification_type {
+  info
+  success
+  error
+  alert
+  file_processing
+}
+
+enum file_processing_status {
+  queued
+  processing
+  completed
+  partially_completed
+  failed
+}
+
+enum case_urgency {
+  high
+  medium
+  low
+  critical
+}
+
+enum case_status {
+  open
+  in_progress
+  closed
+  archived
+  under_negotiation
+  waiting_for_customer
+  awaiting_trial
+  waiting
+}
+
+enum actor_type {
+  lawyer
+  client
+  assistant
+}
+
+enum case_category {
+  civil
+  labor
+  family
+  criminal
+  constitutional
+  administrative
+  tax
+  commercial
+  procedural
+  international_public
+  international_private
+  environmental
+  mining_energy
+  urban_real_estate
+  notarial_registral
+  maritime_aeronautical
+  intellectual_property
+  digital
+}
+
+enum gender {
+  male
+  female
+  unspecified
+}
+
+enum calendar_color {
+  gray
+  red
+  yellow
+  orange
+  purple
+  blue
+  indigo
+  sky
+  green
+  lime
+}
+
+enum task_tag_color {
+  gray
+  red
+  yellow
+  orange
+  purple
+  blue
+  indigo
+  sky
+  green
+  lime
+}
+
+enum contact_field_type {
+  text
+  number
+  date
+  checkbox
+}
+
+enum module_file {
+  unit
+  cases
+  tasks
+  assistant
+  finances
+  contacts
+}
+
+enum finance_expense_category {
+  court_fees
+  travel
+  administrative
+  services
+  office
+  misc
+}
+
+enum finance_income_category {
+  legal_fees
+  consultation
+  retainer
+  success_fee
+  reimbursement
+  other
+}
+
+enum payment_method {
+  bank_transfer
+  cash
+  credit_card
+  check
+  other
+}
+
+enum finance_status {
+  pending
+  paid
+  cancelled
+  overdue
+}
+
+enum workspace_role {
+  owner
+  admin
+  member
+}
+
+enum invitation_status {
+  pending
+  accepted
+  rejected
+  expired
+}
+
+enum theme {
+  dark
+  light
+  system
+}
+
+enum country {
+  AR // Argentina
+  BO // Bolivia
+  BR // Brazil
+  CL // Chile
+  CO // Colombia
+  CR // CostaRica
+  CU // Cuba
+  DO // DominicanRepublic
+  EC // Ecuador
+  SV // ElSalvador
+  GT // Guatemala
+  HN // Honduras
+  MX // Mexico
+  NI // Nicaragua
+  PA // Panama
+  PY // Paraguay
+  PE // Peru
+  PR // PuertoRico
+  UY // Uruguay
+  VE // Venezuela
+}
+
+enum plan_code {
+  basic
+  professional
+  enterprise
+  corporate
+}
+
+enum billing_interval {
+  month
+  year
+}
+
+enum subscription_status {
+  trialing
+  active
+  past_due
+  canceled
+}
+
+enum invoice_status {
+  draft
+  open
+  paid
+  void
+  uncollectible
+}
+
+enum payment_status {
+  pending
+  succeeded
+  failed
+  refunded
+  canceled
+}
+
+enum task_priority {
+  high
+  medium
+  low
+  critical
+}
+
+enum ai_action {
+  chat
+  ingest
+  entities
+  timeline
+  summary
+  draft
+  speech_to_text
+  embedding
+  legal_search
+}
+
+enum ai_provider {
+  groq
+  openai
+  deepseek
+  cohere
+  voyage
+  other
+}

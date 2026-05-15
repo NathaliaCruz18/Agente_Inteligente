@@ -1,0 +1,151 @@
+model users {
+  id                   String      @id @default(uuid()) @db.Uuid
+  first_name           String
+  last_name            String
+  email                String      @unique
+  password             String
+  profile_image        String?
+  phone                String?
+  status               user_status
+  onboarding_completed Boolean     @default(false)
+  has_seen_demo        Boolean     @default(false)
+  creation_timestamp   DateTime    @default(now())
+
+  user_details user_details?
+
+  subscriptions workspace_subscriptions[]
+  invoices      invoices[]
+
+  token_usage_detail workspace_token_usage_detail[]
+
+  google_drive_credentials user_google_drive_credentials[]
+  one_drive_credentials    user_one_drive_credentials[]
+
+  @@map("users")
+}
+
+model user_google_drive_credentials {
+  id                String    @id @default(uuid()) @db.Uuid
+  user_id           String    @db.Uuid
+  workspace_id      String    @db.Uuid
+  google_account_id String    @db.VarChar(64)
+  email             String?
+  refresh_token     String
+  access_token      String?
+  token_expiry      DateTime?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  user      users      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, workspace_id, google_account_id])
+  @@index([user_id, workspace_id])
+  @@map("user_google_drive_credentials")
+}
+
+model user_one_drive_credentials {
+  id                   String    @id @default(uuid()) @db.Uuid
+  user_id              String    @db.Uuid
+  workspace_id         String    @db.Uuid
+  microsoft_account_id String    @db.VarChar(64)
+  email                String?
+  refresh_token        String
+  access_token         String?
+  token_expiry         DateTime?
+  created_at           DateTime  @default(now())
+  updated_at           DateTime  @updatedAt
+
+  user      users      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, workspace_id, microsoft_account_id])
+  @@index([user_id, workspace_id])
+  @@map("user_one_drive_credentials")
+}
+
+model user_details {
+  user_id    String    @id @db.Uuid
+  gender     gender?   @default(unspecified)
+  birth_date DateTime? @db.Date
+  dni        String?   @db.VarChar(20)
+
+  license_number String?
+  specialty      String?
+  experience     Int?
+  biography      String?
+  linkedin       String?
+  address        String?
+
+  user       users        @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  preference preferences?
+  locations  locations?
+
+  received_notifications notifications[] @relation("notifications_receiver")
+  sent_notifications     notifications[] @relation("notifications_sender")
+
+  workspace_members workspace_member[]
+
+  calendar_events_created_by calendar_events[]       @relation("calendar_events_created_by")
+  cases_created_by           cases[]                 @relation("cases_created_by")
+  finance_expense_created_by finance_expense[]       @relation("finance_expense_created_by")
+  finance_income_created_by  finance_income[]        @relation("finance_income_created_by")
+  workspace_invitations_sent workspace_invitations[] @relation("workspace_invitations_inviter")
+  tasks_assigned_to          tasks[]                 @relation("tasks_assigned_to")
+  task_messages_sent         task_messages[]
+  task_time_logs             task_time_logs[]
+
+  @@map("user_details")
+}
+
+model preferences {
+  id       String  @id @default(uuid()) @db.Uuid
+  user_id  String  @unique @db.Uuid
+  country  country @default(PE)
+  theme    theme   @default(system)
+  timezone String? @default("America/Lima")
+
+  user_details user_details @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("preferences")
+}
+
+model locations {
+  id           String  @id @default(uuid()) @db.Uuid
+  user_id      String  @unique @db.Uuid
+  country      String  @db.VarChar(100)
+  state        String  @db.VarChar(100)
+  city         String  @db.VarChar(100)
+  latitude     Float
+  longitude    Float
+  full_address String? @db.VarChar(255)
+  postal_code  String? @db.VarChar(20)
+
+  user_details user_details @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@map("locations")
+}
+
+model notifications {
+  id           String            @id @default(uuid()) @db.Uuid
+  title        String
+  description  String
+  type         notification_type
+  url          String?
+  is_read      Boolean           @default(false)
+  metadata     Json?
+  workspace_id String?           @db.Uuid
+  created_at   DateTime          @default(now())
+  updated_at   DateTime          @updatedAt
+
+  receiver_id String  @db.Uuid
+  sender_id   String? @db.Uuid
+
+  receiver user_details  @relation("notifications_receiver", fields: [receiver_id], references: [user_id], onDelete: Cascade)
+  sender   user_details? @relation("notifications_sender", fields: [sender_id], references: [user_id], onDelete: SetNull)
+
+  @@index([receiver_id], map: "idx_notifications_receiver")
+  @@index([created_at], map: "idx_notifications_created_at")
+  @@index([workspace_id])
+  @@map("notifications")
+}

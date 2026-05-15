@@ -1,0 +1,56 @@
+import type { RequestHandler } from 'express';
+import jwt, { JwtPayload } from 'jsonwebtoken';
+import { JWT_SECRET } from '../../config';
+import { HttpStatusCodes } from '../../constants';
+import { buildHttpResponse } from '../../utils';
+import { AUTHENTICATE_TOKEN_JWT_MESSAGES } from '../../constants/messages';
+import { AuthUser } from '../../types';
+
+export const authenticateTokenJwt: RequestHandler = (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader?.startsWith('Bearer ')) {
+      return res
+        .status(HttpStatusCodes.UNAUTHORIZED.code)
+        .json(
+          buildHttpResponse(
+            HttpStatusCodes.UNAUTHORIZED.code,
+            AUTHENTICATE_TOKEN_JWT_MESSAGES.AUTHORIZATION_HEADER_REQUIRED_ERROR,
+            req.path,
+          ),
+        );
+    }
+
+    const token = authHeader.split(' ')[1];
+    if (!JWT_SECRET) {
+      return res
+        .status(HttpStatusCodes.INTERNAL_SERVER_ERROR.code)
+        .json(
+          buildHttpResponse(
+            HttpStatusCodes.INTERNAL_SERVER_ERROR.code,
+            AUTHENTICATE_TOKEN_JWT_MESSAGES.JWT_SECRET_NOT_CONFIGURED_ERROR,
+            req.path,
+          ),
+        );
+    }
+
+    const payload = jwt.verify(token, JWT_SECRET) as JwtPayload & AuthUser;
+
+    req.user = {
+      id: payload.id,
+      email: payload.email,
+    };
+
+    next();
+  } catch {
+    return res
+      .status(HttpStatusCodes.UNAUTHORIZED.code)
+      .json(
+        buildHttpResponse(
+          HttpStatusCodes.UNAUTHORIZED.code,
+          AUTHENTICATE_TOKEN_JWT_MESSAGES.INVALID_OR_EXPIRED_TOKEN_ERROR,
+          req.path,
+        ),
+      );
+  }
+};

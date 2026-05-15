@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: arxatec-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: arxatec-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: arxatec
+      POSTGRES_PASSWORD: arxatec
+      POSTGRES_DB: arxatec
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  neo4j:
+    image: neo4j:5
+    container_name: arxatec-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/arxatec_neo4j
+    ports:
+      - "7474:7474" # Browser UI
+      - "7687:7687" # Bolt (driver)
+    volumes:
+      - neo4j_data:/data
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  neo4j_data:

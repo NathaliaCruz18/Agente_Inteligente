@@ -1,0 +1,11 @@
+export { router as uploadFileRouter } from './upload/presentation/upload.routes';
+export { router as copyFilesRouter } from './copy/presentation/copy.routes';
+export { router as getFileRouter } from './get/presentation/get.routes';
+export { router as getFileUrlRouter } from './get_url/presentation/get_url.routes';
+export { router as changeNameFileRouter } from './change_name/presentation/change_name.routes';
+export { router as moveFileRouter } from './move/presentation/move.routes';
+export { router as archiveFileRouter } from './archive/presentation/archive.routes';
+export { router as restoreFileRouter } from './restore/presentation/restore.routes';
+export { router as deleteFileRouter } from './delete/presentation/delete.routes';
+export { router as generatePdfRouter } from './generate_pdf/presentation/generate_pdf.routes';
+export { generateWordRouter } from './generate_word/presentation/generate_word.routes';

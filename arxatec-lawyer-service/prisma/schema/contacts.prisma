@@ -1,0 +1,52 @@
+model contacts {
+  id             String                  @id @default(uuid()) @db.Uuid
+  workspace_id   String                  @db.Uuid
+  profile_image  String?
+  full_name      String?
+  email          String?
+  phone          String?
+  dni            String?
+  created_at     DateTime                @default(now())
+  archived       Boolean                 @default(false)
+  is_draft       Boolean                 @default(false)
+  custom_fields  contact_custom_fields[]
+  cases          cases[]
+  tags           contact_tags[]
+  workspace      workspaces              @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  contact_folder folders?                @relation("contact_root_folder")
+
+  @@index([workspace_id])
+  @@map("contacts")
+}
+
+model contact_tags {
+  id           String   @id @default(uuid()) @db.Uuid
+  workspace_id String   @db.Uuid
+  name         String
+  color        String?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  contacts  contacts[]
+
+  @@unique([workspace_id, name])
+  @@index([workspace_id])
+  @@map("contact_tags")
+}
+
+model contact_custom_fields {
+  id          String             @id @default(uuid()) @db.Uuid
+  contact_id  String             @db.Uuid
+  type        contact_field_type @default(text)
+  title       String
+  description String?
+  value       String?
+  created_at  DateTime           @default(now())
+
+  contact contacts @relation(fields: [contact_id], references: [id], onDelete: Cascade)
+
+  @@unique([contact_id, title])
+  @@index([contact_id])
+  @@map("contact_custom_fields")
+}

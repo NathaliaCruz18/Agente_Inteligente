@@ -1,0 +1,51 @@
+export const USER_MESSAGES = {
+  // FORM
+  FIRST_NAME_REQUIRED_ERROR: 'El nombre es obligatorio',
+  FIRST_NAME_MIN_LENGTH_ERROR: 'El nombre debe tener al menos 2 caracteres',
+  FIRST_NAME_MAX_LENGTH_ERROR: 'El nombre debe tener menos de 50 caracteres',
+  LAST_NAME_REQUIRED_ERROR: 'El apellido es obligatorio',
+  LAST_NAME_MIN_LENGTH_ERROR: 'El apellido debe tener al menos 2 caracteres',
+  LAST_NAME_MAX_LENGTH_ERROR: 'El apellido debe tener menos de 50 caracteres',
+  PHONE_REQUIRED_ERROR: 'El número de teléfono es obligatorio',
+  PHONE_MIN_LENGTH_ERROR: 'El número de teléfono debe tener al menos 9 dígitos',
+  PHONE_MAX_LENGTH_ERROR: 'El número de teléfono debe tener menos de 20 dígitos',
+  BIRTH_DATE_INVALID_ERROR: 'La fecha de nacimiento no es válida',
+  GENDER_INVALID_ERROR: "El género debe ser 'male', 'female' o 'unspecified'",
+  PASSWORD_REQUIRED_ERROR: 'La contraseña es obligatoria',
+  PASSWORD_MIN_LENGTH_ERROR: 'La contraseña debe tener al menos 8 caracteres',
+  CONFIRM_PASSWORD_REQUIRED_ERROR: 'La confirmación de contraseña es obligatoria',
+  CONFIRM_PASSWORD_MIN_LENGTH_ERROR:
+    'La confirmación de contraseña debe tener al menos 8 caracteres',
+  PASSWORD_CONFIRMATION_NOT_MATCH_ERROR: 'Las contraseñas no coinciden',
+  CURRENT_PASSWORD_REQUIRED_ERROR: 'La contraseña actual es obligatoria',
+  CURRENT_PASSWORD_INCORRECT_ERROR: 'La contraseña actual es incorrecta',
+  NEW_PASSWORD_SAME_AS_CURRENT_ERROR: 'La nueva contraseña no puede ser igual a la actual',
+  BIOGRAPHY_REQUIRED_ERROR: 'La biografía es obligatoria',
+  BIOGRAPHY_MIN_LENGTH_ERROR: 'La biografía debe tener al menos 10 caracteres',
+  BIOGRAPHY_MAX_LENGTH_ERROR: 'La biografía debe tener menos de 250 caracteres',
+  LICENSE_NUMBER_REQUIRED_ERROR: 'El número de licencia es obligatorio',
+  LICENSE_NUMBER_MIN_LENGTH_ERROR: 'El número de licencia debe tener al menos 10 caracteres',
+  LICENSE_NUMBER_MAX_LENGTH_ERROR: 'El número de licencia debe tener menos de 50 caracteres',
+  LINKEDIN_REQUIRED_ERROR: 'El perfil de LinkedIn es obligatorio',
+  LINKEDIN_MIN_LENGTH_ERROR: 'El perfil de LinkedIn debe tener al menos 10 caracteres',
+  LINKEDIN_MAX_LENGTH_ERROR: 'El perfil de LinkedIn debe tener menos de 250 caracteres',
+  SPECIALITY_REQUIRED_ERROR: 'La especialidad es obligatoria',
+  SPECIALITY_MIN_LENGTH_ERROR: 'La especialidad debe tener al menos 10 caracteres',
+  SPECIALITY_MAX_LENGTH_ERROR: 'La especialidad debe tener menos de 250 caracteres',
+
+  // SHARED - ERROR
+  INACTIVE_USER_CANNOT_EDIT_PROFILE_ERROR: 'Usuarios inactivos no pueden editar su perfil',
+  INVALID_USER_TYPE_ERROR: 'Tipo de usuario inválido',
+  USER_NOT_FOUND_ERROR: 'Usuario no encontrado',
+
+  // SHARED - SUCCESS
+  USER_UPDATED_SUCCESSFULLY: 'Usuario actualizado correctamente',
+  PASSWORD_CHANGED_SUCCESSFULLY: 'Contraseña cambiada exitosamente',
+  USER_GET_SUCCESSFULLY: 'Usuario obtenido correctamente',
+  USER_ROLE_UPDATED_SUCCESSFULLY: 'Rol de usuario actualizado correctamente',
+
+  USER_PREFERENCES_GET_SUCCESSFULLY: 'Preferencias obtenidas correctamente',
+  USER_PREFERENCES_UPDATED_SUCCESSFULLY: 'Preferencias actualizadas correctamente',
+  USER_PREFERENCES_NOT_FOUND_ERROR: 'Preferencias no encontradas',
+  USER_DEMO_SEEN_SUCCESSFULLY: 'Demo marcada como vista correctamente',
+} as const;

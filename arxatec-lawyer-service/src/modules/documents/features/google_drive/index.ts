@@ -1,0 +1,9 @@
+export { router as googleDriveConnectRouter } from './connect/presentation/connect.routes';
+export { router as googleDriveDisconnectRouter } from './disconnect/presentation/disconnect.routes';
+export { router as googleDriveCallbackRouter } from './callback/presentation/callback.routes';
+export { router as googleDriveGetListRouter } from './get_list/presentation/get_list.routes';
+export { router as googleDriveListFilesRouter } from './list_files/presentation/list_files.routes';
+export { router as googleDriveImportToWorkspaceRouter } from './import_to_workspace/presentation/import.routes';
+export { router as googleDriveGetFileRouter } from './get_file/presentation/get_file.routes';
+export { router as googleDrivePreviewFileRouter } from './preview_file/presentation/preview_file.routes';
+export { router as googleDriveDownloadFileRouter } from './download_file/presentation/download_file.routes';

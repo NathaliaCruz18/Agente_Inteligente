@@ -1,0 +1,24 @@
+model calendar_events {
+  id                 String         @id @default(uuid())
+  title              String
+  description        String?
+  start_date         DateTime       @db.Timestamptz(6)
+  end_date           DateTime       @db.Timestamptz(6)
+  location           String?
+  reminder_minutes   Int?
+  color              calendar_color @default(gray)
+  case_id            String?        @db.Uuid
+  workspace_id       String         @db.Uuid
+  created_by_user_id String         @db.Uuid
+  created_at         DateTime       @default(now())
+  updated_at         DateTime       @updatedAt
+
+  case       cases?       @relation("case_events", fields: [case_id], references: [id], onDelete: SetNull)
+  workspace  workspaces   @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  created_by user_details @relation("calendar_events_created_by", fields: [created_by_user_id], references: [user_id], onDelete: Cascade)
+
+  @@index([workspace_id, start_date])
+  @@index([case_id, start_date])
+  @@index([created_by_user_id])
+  @@map("calendar_events")
+}

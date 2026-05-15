@@ -1,0 +1,9 @@
+export { router as archiveContactRouter } from './archive/presentation/archive.routes';
+export { router as createContactRouter } from './create/presentation/create.routes';
+export { router as createDraftContactRouter } from './create_draft/presentation/create_draft.routes';
+export { router as deleteDraftContactRouter } from './delete_draft/presentation/delete_draft.routes';
+export { router as getContactRouter } from './get/presentation/get.routes';
+export { router as getListContactRouter } from './get_list/presentation/get_list.routes';
+export { router as restoreContactRouter } from './restore/presentation/restore.routes';
+export { router as deleteContactRouter } from './delete/presentation/delete.routes';
+export { router as updateContactRouter } from './update/presentation/update.routes';

@@ -1,0 +1,9 @@
+export { router as createFolderRouter } from './create/presentation/create.routes';
+export { router as getListFolderRouter } from './get_list/presentation/get_list.routes';
+export { router as changeNameFolderRouter } from './change_name/presentation/change_name.routes';
+export { router as archiveFolderRouter } from './archive/presentation/archive.routes';
+export { router as restoreFolderRouter } from './restore/presentation/restore.routes';
+export { router as downloadFolderRouter } from './download/presentation/download.routes';
+export { router as getArchivedRouter } from './get_archived/presentation/get_archived.routes';
+export { router as deleteFolderRouter } from './delete/presentation/delete.routes';
+export { router as getFolderRouter } from './get/presentation/get.routes';

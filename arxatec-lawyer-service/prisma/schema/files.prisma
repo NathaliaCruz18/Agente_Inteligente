@@ -1,0 +1,131 @@
+model folders {
+  id           String      @id @default(uuid()) @db.Uuid
+  name         String
+  workspace_id String      @db.Uuid
+  parent_id    String?     @db.Uuid
+  module       module_file @default(unit)
+  created_at   DateTime    @default(now())
+  updated_at   DateTime    @updatedAt
+  archived     Boolean     @default(false)
+
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  parent    folders?   @relation("folder_children", fields: [parent_id], references: [id], onDelete: Cascade)
+  children  folders[]  @relation("folder_children")
+
+  file_folders file_folders[]
+  cases        cases?           @relation(fields: [cases_id], references: [id])
+  cases_id     String?          @db.Uuid
+  task_id      String?          @unique @db.Uuid
+  task         tasks?           @relation("task_root_folder", fields: [task_id], references: [id], onDelete: Cascade)
+  expense_id   String?          @unique @db.Uuid
+  expense      finance_expense? @relation("expense_root_folder", fields: [expense_id], references: [id], onDelete: Cascade)
+  income_id    String?          @unique @db.Uuid
+  income       finance_income?  @relation("income_root_folder", fields: [income_id], references: [id], onDelete: Cascade)
+  contact_id   String?          @unique @db.Uuid
+  contact      contacts?        @relation("contact_root_folder", fields: [contact_id], references: [id], onDelete: Cascade)
+
+  assistant_conversation assistant_conversations?
+
+  @@unique([workspace_id, parent_id, name])
+  @@index([workspace_id])
+  @@index([parent_id])
+  @@index([module])
+  @@index([task_id])
+  @@index([expense_id])
+  @@index([income_id])
+  @@index([contact_id])
+  @@map("folders")
+}
+
+model files {
+  id           String      @id @default(uuid()) @db.Uuid
+  name         String
+  workspace_id String      @db.Uuid
+  mime_type    String?
+  size         Int?
+  key          String
+  starred      Boolean     @default(false)
+  archived     Boolean     @default(false)
+  module       module_file @default(unit)
+  created_at   DateTime    @default(now())
+  updated_at   DateTime    @updatedAt
+  cases_id     String?     @db.Uuid
+
+  processing_status   file_processing_status @default(queued)
+  processing_metadata Json?
+
+  workspace               workspaces                @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  file_folders            file_folders[]
+  assistant_message_files assistant_message_files[]
+  cases                   cases?                    @relation(fields: [cases_id], references: [id])
+  document_blocks         document_blocks[]
+  task_message_attachments task_message_attachments[]
+  transcription           files_transcription?
+
+  file_assets file_assets[]
+
+  @@index([workspace_id])
+  @@index([starred])
+  @@index([module])
+  @@map("files")
+}
+
+model file_assets {
+  id           String   @id @default(uuid()) @db.Uuid
+  file_id      String   @db.Uuid
+  workspace_id String   @db.Uuid
+  url          String
+  key          String // S3 Key
+  name         String?
+  size         Int?
+  mime_type    String?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  file      files      @relation(fields: [file_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@index([file_id])
+  @@index([workspace_id])
+  @@map("file_assets")
+}
+
+model files_transcription {
+  file_id    String   @id @db.Uuid
+  content    String   @db.Text
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  file files @relation(fields: [file_id], references: [id], onDelete: Cascade)
+
+  @@map("files_transcription")
+}
+
+model file_folders {
+  id        String   @id @default(uuid()) @db.Uuid
+  file_id   String   @db.Uuid
+  folder_id String   @db.Uuid
+  added_at  DateTime @default(now())
+
+  file   files   @relation(fields: [file_id], references: [id], onDelete: Cascade)
+  folder folders @relation(fields: [folder_id], references: [id], onDelete: Cascade)
+
+  @@unique([file_id, folder_id])
+  @@index([file_id])
+  @@index([folder_id])
+  @@map("file_folders")
+}
+
+model document_blocks {
+  id         String   @id @default(uuid()) @db.Uuid
+  file_id    String   @db.Uuid
+  schema     Json
+  version    Int      @default(1)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  file files @relation(fields: [file_id], references: [id], onDelete: Cascade)
+
+  @@unique([file_id, version])
+  @@map("document_blocks")
+}

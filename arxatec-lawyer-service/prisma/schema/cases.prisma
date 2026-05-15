@@ -1,0 +1,125 @@
+model cases {
+  id                 String        @id @default(uuid()) @db.Uuid
+  title              String
+  description        String
+  urgency            case_urgency
+  category           case_category
+  status             case_status
+  reference_code     String        @default(cuid())
+  created_at         DateTime      @default(now())
+  archived           Boolean       @default(false)
+  workspace_id       String        @db.Uuid
+  created_by_user_id String        @db.Uuid
+  contact_id         String?       @db.Uuid
+
+  workspace        workspaces        @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  created_by       user_details      @relation("cases_created_by", fields: [created_by_user_id], references: [user_id], onDelete: Cascade)
+  contact          contacts?         @relation(fields: [contact_id], references: [id])
+  entities         case_entities[]
+  calendar_events  calendar_events[] @relation("case_events")
+  folders          folders[]
+  files            files[]
+  notes            notes[]
+  tasks            tasks[]
+  finance_expenses finance_expense[]
+  finance_incomes  finance_income[]
+  timeline_events  case_timeline[]
+  case_summaries   case_summary[]
+
+  @@index([workspace_id])
+  @@index([contact_id])
+  @@index([reference_code])
+  @@index([created_by_user_id])
+  @@map("cases")
+}
+
+model case_entities {
+  id           String @id @default(uuid()) @db.Uuid
+  case_id      String @db.Uuid
+  workspace_id String @db.Uuid
+
+  name        String   @db.VarChar(255)
+  description String
+  alias       String[]
+  rol         String   @db.VarChar(30)
+
+  reference_file_ids String[] @default([])
+  reference_pages    Int[]    @default([])
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  case      cases      @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@unique([case_id, name])
+  @@index([case_id])
+  @@index([workspace_id])
+  @@map("case_entities")
+}
+
+model case_timeline {
+  id           String @id @default(uuid()) @db.Uuid
+  case_id      String @db.Uuid
+  workspace_id String @db.Uuid
+
+  file_id String? @db.Uuid
+
+  date_iso  String?                 @db.VarChar(10)
+  precision timeline_date_precision @default(unknown)
+
+  title       String @db.VarChar(120)
+  description String
+
+  participants String[]
+
+  page     Int?
+  evidence String? @db.VarChar(280)
+
+  fingerprint String @db.VarChar(40)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  case      cases      @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@unique([case_id, fingerprint])
+  @@index([case_id])
+  @@index([workspace_id])
+  @@index([file_id])
+  @@map("case_timeline")
+}
+
+model case_summary {
+  id String @id @default(uuid()) @db.Uuid
+
+  case_id      String @db.Uuid
+  workspace_id String @db.Uuid
+
+  summary String @db.Text
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  case      cases      @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  workspace workspaces @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  version Int @default(autoincrement())
+
+  @@index([case_id])
+  @@index([workspace_id])
+  @@map("case_summary")
+}
+
+model notes {
+  id         String   @id @default(uuid()) @db.Uuid
+  case_id    String   @db.Uuid
+  title      String?
+  content    String
+  created_at DateTime @default(now())
+
+  case cases @relation(fields: [case_id], references: [id], onDelete: Cascade)
+
+  @@map("notes")
+}

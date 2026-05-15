@@ -1,0 +1,142 @@
+model spaces {
+  id           String   @id
+  name         String
+  icon         String
+  workspace_id String   @db.Uuid
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  task_tags    task_tags[]
+  task_columns task_columns[]
+  workspace    workspaces     @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+
+  @@index([workspace_id])
+  @@map("spaces")
+}
+
+model task_columns {
+  id       String  @id @default(uuid()) @db.Uuid
+  position Int     @default(0)
+  title    String
+  space_id String
+  space    spaces  @relation(fields: [space_id], references: [id], onDelete: Cascade)
+  tasks    tasks[]
+
+  @@unique([space_id, position])
+  @@index([space_id])
+  @@map("task_columns")
+}
+
+model task_tags {
+  id         String         @id @default(uuid()) @db.Uuid
+  name       String
+  color      task_tag_color @default(gray)
+  space_id   String
+  created_at DateTime       @default(now())
+  updated_at DateTime       @updatedAt
+
+  space spaces           @relation(fields: [space_id], references: [id], onDelete: Cascade)
+  tasks task_tag_links[]
+
+  @@unique([space_id, name])
+  @@index([space_id])
+  @@map("task_tags")
+}
+
+model task_tag_links {
+  task_id  String   @db.Uuid
+  tag_id   String   @db.Uuid
+  added_at DateTime @default(now())
+
+  task tasks     @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  tag  task_tags @relation(fields: [tag_id], references: [id], onDelete: Cascade)
+
+  @@id([task_id, tag_id])
+  @@index([tag_id])
+  @@map("task_tag_links")
+}
+
+model tasks {
+  id          String         @id @default(uuid()) @db.Uuid
+  title       String?
+  description String?
+  position    Int            @default(0)
+  start_date  DateTime?
+  due_date    DateTime?
+  priority    task_priority?
+  created_at  DateTime       @default(now())
+  updated_at  DateTime       @updatedAt
+  is_draft    Boolean        @default(false)
+
+  column_id           String  @db.Uuid
+  case_id             String? @db.Uuid
+  assigned_to_user_id String? @db.Uuid
+
+  parent_id   String?          @db.Uuid
+  tags        task_tag_links[]
+  parent      tasks?           @relation("task_hierarchy", fields: [parent_id], references: [id], onDelete: Cascade)
+  children    tasks[]          @relation("task_hierarchy")
+  task_folder folders?         @relation("task_root_folder")
+  case        cases?           @relation(fields: [case_id], references: [id], onDelete: Cascade)
+  column      task_columns     @relation(fields: [column_id], references: [id], onDelete: Cascade)
+  assigned_to user_details?    @relation("tasks_assigned_to", fields: [assigned_to_user_id], references: [user_id], onDelete: SetNull)
+  messages    task_messages[]
+  time_logs   task_time_logs[]
+
+  @@index([column_id])
+  @@index([case_id])
+  @@index([parent_id])
+  @@index([assigned_to_user_id])
+  @@map("tasks")
+}
+
+model task_messages {
+  id         String   @id @default(uuid()) @db.Uuid
+  task_id    String   @db.Uuid
+  user_id    String   @db.Uuid
+  content    String   @db.Text
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  task   tasks        @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  sender user_details @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  attachments task_message_attachments[]
+
+  @@index([task_id])
+  @@index([user_id])
+  @@map("task_messages")
+}
+
+model task_time_logs {
+  id          String   @id @default(uuid()) @db.Uuid
+  task_id     String   @db.Uuid
+  user_id     String   @db.Uuid
+  start_time  DateTime
+  end_time    DateTime?
+  duration    Int?      
+  description String?  
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  task   tasks        @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  user   user_details @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@index([task_id])
+  @@index([user_id])
+  @@map("task_time_logs")
+}
+
+model task_message_attachments {
+  id         String   @id @default(uuid()) @db.Uuid
+  message_id String   @db.Uuid
+  file_id    String   @db.Uuid
+  added_at   DateTime @default(now())
+
+  message task_messages @relation(fields: [message_id], references: [id], onDelete: Cascade)
+  file    files         @relation(fields: [file_id], references: [id], onDelete: Cascade)
+
+  @@unique([message_id, file_id])
+  @@index([message_id])
+  @@index([file_id])
+  @@map("task_message_attachments")
+}
