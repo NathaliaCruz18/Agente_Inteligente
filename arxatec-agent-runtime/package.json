@@ -1,18 +1,29 @@
 {
   "name": "@arxatec/agent-runtime",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Runtime de orquestación legal agéntico — contratos y límites (Fase 1).",
+  "description": "Runtime de orquestación legal agéntico autónomo para el ecosistema Arxatec.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "lint": "eslint src --ext .ts --max-warnings 0"
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-vm-modules node_modules/vitest/vitest.mjs run 2>/dev/null || vitest run"
   },
   "dependencies": {
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "@types/node": "^22.19.19",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "peerDependencies": {
+    "@prisma/client": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@prisma/client": {
+      "optional": true
+    }
   }
 }

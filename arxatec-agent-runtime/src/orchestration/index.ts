@@ -1,4 +1,2 @@
-/**
- * Orquestación de runs, compensación y coordinación multi-herramienta. Fase 2+.
- */
-export const ORCHESTRATION_PHASE = 2;
+export * from './agent-orchestrator';
+export * from './execution-validator';

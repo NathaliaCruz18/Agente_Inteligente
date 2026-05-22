@@ -8,6 +8,12 @@ export type ParsedSseEvent =
   | { event: "done"; data: string }
   | { event: "status"; data: string }
   | { event: "search_legal_documents"; data: string }
+  | { event: "error"; data: string }
+  | { event: "agent_decision_graph"; data: string }
+  | { event: "agent_patch_plan"; data: string }
+  | { event: "agent_timeline_step"; data: string }
+  | { event: "agent_patch_item"; data: string }
+  | { event: "agent_execution_summary"; data: string }
   | null;
 
 export function parseSseBlock(block: string): ParsedSseEvent {
@@ -39,6 +45,12 @@ export function parseSseBlock(block: string): ParsedSseEvent {
   if (eventName === "done") return { event: "done", data };
   if (eventName === "status") return { event: "status", data };
   if (eventName === "search_legal_documents") return { event: "search_legal_documents", data };
+  if (eventName === "error") return { event: "error", data };
+  if (eventName === "agent_decision_graph") return { event: "agent_decision_graph", data };
+  if (eventName === "agent_patch_plan") return { event: "agent_patch_plan", data };
+  if (eventName === "agent_timeline_step") return { event: "agent_timeline_step", data };
+  if (eventName === "agent_patch_item") return { event: "agent_patch_item", data };
+  if (eventName === "agent_execution_summary") return { event: "agent_execution_summary", data };
 
   return { event: "message", data };
 }

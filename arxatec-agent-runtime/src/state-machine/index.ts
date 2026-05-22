@@ -1,2 +1,2 @@
-/** Máquina de estados del run (`AgentRunState`). Fase 2+. */
+export * from './agent-run-machine';
 export { AgentRunStateSchema } from '../contracts/agent-run';

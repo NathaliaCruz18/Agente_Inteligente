@@ -35,6 +35,9 @@ export const SMTP_PORT = process.env.SMTP_PORT ?? '';
 export const FRONTEND_URL = process.env.FRONTEND_URL ?? '';
 export const FRONTEND_CLIENT_URL = process.env.FRONTEND_CLIENT_URL ?? '';
 
+/** Office Word Add-in (HTTPS task pane) */
+export const WORD_ADDIN_URL = process.env.WORD_ADDIN_URL ?? '';
+
 /** Google */
 export const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID ?? '';
 export const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET ?? '';

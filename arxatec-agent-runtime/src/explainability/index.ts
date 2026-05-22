@@ -1,1 +1,1 @@
-export { ExplainabilityBundleSchema, type ExplainabilityBundle } from '../contracts/agent-run';
+export { ExplainabilityBundleSchema, ReasoningStepSchema, RetrievalHitSchema } from '../contracts/agent-run';

@@ -1,2 +1,2 @@
-/** Bus de eventos de dominio del run. Fase 2+. */
-export const EVENTS_PHASE = 2;
+export * from './domain-events';
+export * from './event-bus';

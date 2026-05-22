@@ -63,7 +63,9 @@ export const AgentRunEnvelopeSchema = z.object({
   patchPlan: LegalPatchBundleSchema.optional(),
 });
 
+export type AgentRunState = z.infer<typeof AgentRunStateSchema>;
 export type AgentRunEnvelope = z.infer<typeof AgentRunEnvelopeSchema>;
 export type ExplainabilityBundle = z.infer<typeof ExplainabilityBundleSchema>;
 export type RetrievalHit = z.infer<typeof RetrievalHitSchema>;
 export type ReasoningStep = z.infer<typeof ReasoningStepSchema>;
+export type RiskItem = z.infer<typeof RiskItemSchema>;

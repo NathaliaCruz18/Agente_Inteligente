@@ -8,6 +8,8 @@ const webpack = require("webpack");
 require("dotenv").config();
 const urlDev = "https://localhost:3000/";
 const urlProd = "https://www.contoso.com/"; // CHANGE THIS TO YOUR PRODUCTION DEPLOYMENT LOCATION
+const lawyerServiceProxyTarget =
+  process.env.ARXATEC_LAWYER_PROXY_TARGET || "http://localhost:3001";
 
 async function getHttpsOptions() {
   const httpsOptions = await devCerts.getHttpsServerOptions();
@@ -33,7 +35,7 @@ module.exports = async (env, options) => {
     resolve: {
       extensions: [".ts", ".tsx", ".html", ".js"],
       alias: {
-        "@arxatec/agent-runtime": path.resolve(__dirname, "../arxatec-agent-runtime/src"),
+        "@arxatec/agent-runtime": path.resolve(__dirname, "../arxatec-agent-runtime/dist"),
       },
     },
     module: {
@@ -115,6 +117,26 @@ module.exports = async (env, options) => {
         options: env.WEBPACK_BUILD || options.https !== undefined ? options.https : await getHttpsOptions(),
       },
       port: process.env.npm_package_config_dev_server_port || 3000,
+      /**
+       * El task pane carga por HTTPS (localhost:3000). Llamar a http://localhost:3001
+       * provoca "Failed to fetch" (mixed content). El proxy reenvía /api y socket.io
+       * al lawyer-service manteniendo el mismo origen HTTPS que la plataforma en HTTP.
+       */
+      proxy: [
+        {
+          context: ["/api"],
+          target: lawyerServiceProxyTarget,
+          secure: false,
+          changeOrigin: true,
+        },
+        {
+          context: ["/socket.io"],
+          target: lawyerServiceProxyTarget,
+          secure: false,
+          changeOrigin: true,
+          ws: true,
+        },
+      ],
     },
   };
 

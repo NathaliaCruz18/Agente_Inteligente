@@ -1,2 +1,2 @@
-/** Memoria episódica / vectorial del run. Fase 2+. */
-export const MEMORY_PHASE = 2;
+export * from './episodic-memory';
+export * from './vector-memory';

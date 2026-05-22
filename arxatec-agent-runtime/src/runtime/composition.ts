@@ -1,12 +1,8 @@
-import { createAssistantStubAdapter } from '../adapters/assistant-http.stub';
-import { createLawyerServiceStubAdapter } from '../adapters/lawyer-service.stub';
+import { bootstrapAgentRuntime, type AgentRuntime, type BootstrapAgentRuntimeOptions } from './bootstrap';
 
-/** Composición raíz del runtime (Fase 1 — adaptadores stub). */
-export function createAgentRuntimeShell() {
-  return {
-    assistant: createAssistantStubAdapter(),
-    lawyerService: createLawyerServiceStubAdapter(),
-  };
+/** @deprecated Use `bootstrapAgentRuntime` — mantiene compatibilidad Fase 1. */
+export function createAgentRuntimeShell(options?: BootstrapAgentRuntimeOptions): AgentRuntime {
+  return bootstrapAgentRuntime(options);
 }
 
-export type AgentRuntimeShell = ReturnType<typeof createAgentRuntimeShell>;
+export type AgentRuntimeShell = AgentRuntime;

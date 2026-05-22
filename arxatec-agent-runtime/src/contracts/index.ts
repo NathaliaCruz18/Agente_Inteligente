@@ -1,9 +1,9 @@
-export * from './legal-patch';
 export * from './word-context';
+export * from './legal-patch';
+export * from './legal-patch-ui';
+export * from './agent-events';
 export * from './agent-run';
-export type {
-  LawyerServicePort,
-  AssistantPort,
-  SseOutboundEvent,
-  AgentRunJobPayload,
-} from './integration';
+export * from './agent-turn';
+export * from './persistence';
+export * from './sse-events';
+export * from './integration';

@@ -1,2 +1,2 @@
-/** Contratos SSE salientes (compatibles con `sseEvent` del lawyer-service). Fase 2+. */
-export const STREAMING_PHASE = 2;
+export * from './sse-stream-parser';
+export { formatSseBlock } from '../contracts/sse-events';

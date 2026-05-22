@@ -1,4 +1,6 @@
+import { buildWorkspaceApiPath } from "../config/apiUrls";
 import { parseSseBlock, type ParsedSseEvent } from "../streaming/sseParse";
+import { lawyerApiFetch } from "./lawyerApiFetch";
 
 export type AssistantStreamCallbacks = {
   onEvent: (event: ParsedSseEvent) => void;
@@ -7,6 +9,7 @@ export type AssistantStreamCallbacks = {
 /**
  * POST real documentado: `/api/v1/:workspace_id/assistant/messages`
  * (`create.routes.ts` + `CreateSchema`: conversation_id, role, content).
+ * Mismo contrato que `sendAssistantMessage` en lawyer-platform.
  */
 export async function postAssistantMessageStream(params: {
   apiBaseUrl: string;
@@ -19,7 +22,7 @@ export async function postAssistantMessageStream(params: {
   callbacks: AssistantStreamCallbacks;
   signal?: AbortSignal;
 }): Promise<void> {
-  const url = `${params.apiBaseUrl.replace(/\/+$/, "")}/api/v1/${params.workspaceId}/assistant/messages`;
+  const url = buildWorkspaceApiPath(params.apiBaseUrl, params.workspaceId, "/assistant/messages");
   const content = `${params.userMessage}\n\n__ARXATEC_WORD_CONTEXT__\n${params.wordContextJson}`;
 
   const form = new FormData();
@@ -30,11 +33,16 @@ export async function postAssistantMessageStream(params: {
     form.set("case_id", params.caseId);
   }
 
-  const response = await fetch(url, {
+  console.debug("[arxatec-word-agent] SSE POST", {
+    url,
+    workspaceId: params.workspaceId,
+    conversationId: params.conversationId,
+    caseId: params.caseId ?? null,
+  });
+
+  const response = await lawyerApiFetch(url, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${params.accessToken}`,
-    },
+    accessToken: params.accessToken,
     body: form,
     signal: params.signal,
   });
@@ -62,9 +70,11 @@ export async function postAssistantMessageStream(params: {
       const block = buffer.slice(0, separator);
       buffer = buffer.slice(separator + 2);
       const parsed = parseSseBlock(block);
-      if (parsed) {
-        params.callbacks.onEvent(parsed);
+      if (!parsed) continue;
+      if (parsed.event === "error") {
+        throw new Error(parsed.data || "Error del asistente (SSE error).");
       }
+      params.callbacks.onEvent(parsed);
     }
   }
 }

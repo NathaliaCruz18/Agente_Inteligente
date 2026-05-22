@@ -32,6 +32,7 @@
     "seed:prod": "ENVIRONMENT=production tsx src/seed/index.ts"
   },
   "dependencies": {
+    "@arxatec/agent-runtime": "file:../arxatec-agent-runtime",
     "@aws-sdk/client-s3": "^3.884.0",
     "@aws-sdk/s3-request-presigner": "^3.884.0",
     "@google/genai": "^1.27.0",

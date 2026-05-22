@@ -17,6 +17,8 @@ import type { CreatePayload } from '../domain/create.payload';
 import { validateConversationBelongsToWorkspace } from '../data/conversation.repository';
 import { handleMessageWithFiles } from './file_upload.service';
 import { saveMessageUser } from './message_ingest.service';
+import { isAgentRuntimeEnabled } from '../../../../../../infrastructure/agent_runtime';
+import { streamAgentRuntimeTurn } from './stream_agent_runtime.service';
 import { streamAssistantQueryAndSave } from './sse_stream.service';
 
 export async function createService(
@@ -86,6 +88,12 @@ export async function createService(
     }
 
     await saveMessageUser(data, workspaceId);
+
+    if (isAgentRuntimeEnabled()) {
+      await streamAgentRuntimeTurn(data, userId, workspaceId, res, plan);
+      return;
+    }
+
     await streamAssistantQueryAndSave(data, userId, workspaceId, res, plan);
   } catch (error) {
     const statusCode =

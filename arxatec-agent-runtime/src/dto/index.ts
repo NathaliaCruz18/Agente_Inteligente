@@ -1,11 +1,8 @@
 export type {
   AgentRunEnvelope,
+  AgentTurnInput,
+  AgentTurnResult,
   ExplainabilityBundle,
   WordDocumentContext,
   LegalPatchBundle,
-  LegalPatchOperation,
-  RetrievalHit,
-  ReasoningStep,
-  SseOutboundEvent,
-  AgentRunJobPayload,
 } from '../contracts';

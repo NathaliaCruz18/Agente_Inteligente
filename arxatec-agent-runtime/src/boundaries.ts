@@ -5,4 +5,5 @@
  * - agent-runtime: orquestación, estado del run, contratos.
  * - lawyer-assistant: Qdrant, RAG, LLM.
  */
-export const RUNTIME_BOUNDARY_VERSION = '1';
+/** Versión del contrato de límites entre capas del ecosistema Arxatec. */
+export const RUNTIME_BOUNDARY_VERSION = '2';

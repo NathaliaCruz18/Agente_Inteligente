@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@arxatec/agent-runtime':
+        specifier: file:../arxatec-agent-runtime
+        version: file:../arxatec-agent-runtime(@prisma/client@7.2.0(prisma@7.2.0(@types/react@19.2.8)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.9.3))(typescript@5.9.3))
       '@aws-sdk/client-s3':
         specifier: ^3.884.0
         version: 3.966.0
@@ -323,6 +326,14 @@ packages:
     resolution: {integrity: sha512-sNiLY51vZOmSPFZA5TF35KZ2HbgYklQnTSDnkghamzLb3EkNtcQnrBQEj5AOCxHpTtXpqMCRM1CrmV2rG6nw4g==}
     peerDependencies:
       openapi-types: '>=7'
+
+  '@arxatec/agent-runtime@file:../arxatec-agent-runtime':
+    resolution: {directory: ../arxatec-agent-runtime, type: directory}
+    peerDependencies:
+      '@prisma/client': '>=5.0.0'
+    peerDependenciesMeta:
+      '@prisma/client':
+        optional: true
 
   '@aws-crypto/crc32@5.2.0':
     resolution: {integrity: sha512-nLbCWqQNgUiwwtFsen1AdzAtvuLRsQS8rYgMuxCrdKf9kOssamGLuPwyTY9wyYblNr9+1XM8v6zoDTPPSIeANg==}
@@ -5053,6 +5064,12 @@ snapshots:
       call-me-maybe: 1.0.2
       openapi-types: 12.1.3
       z-schema: 5.0.5
+
+  '@arxatec/agent-runtime@file:../arxatec-agent-runtime(@prisma/client@7.2.0(prisma@7.2.0(@types/react@19.2.8)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.9.3))(typescript@5.9.3))':
+    dependencies:
+      zod: 3.25.76
+    optionalDependencies:
+      '@prisma/client': 7.2.0(prisma@7.2.0(@types/react@19.2.8)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.9.3))(typescript@5.9.3)
 
   '@aws-crypto/crc32@5.2.0':
     dependencies:
